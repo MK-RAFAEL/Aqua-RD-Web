@@ -1,0 +1,1114 @@
+/* Base */
+*{
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+body{
+    margin: 0;
+    background: #F3F4EF;
+    color: #173D38;
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+a{
+    color: inherit;
+    text-decoration: none;
+}
+button, input{
+    font: inherit;
+}
+button{
+    cursor: pointer;
+}
+button:focus-visible, a:focus-visible, input:focus-visible{
+    outline: 3px solid #1DA99C;
+    outline-offset: 4px;
+}
+.Iconos{
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+.Icono{
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.Solo-Lector, .Saltar-Contenido{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.Saltar-Contenido:focus{
+    z-index: 10;
+    width: auto;
+    height: auto;
+    padding: 12px;
+    clip-path: none;
+    background: white;
+}
+
+/* Navegación superior */
+.Navegacion{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1320px;
+    margin: 24px auto 0;
+    padding: 16px 24px;
+    border: 1px solid #E1E7DF;
+    border-radius: 20px;
+    background: #FFFFFF;
+}
+.Marca{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #173D38;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+.Marca-RD{
+    color: #169A8B;
+}
+nav{
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 14px;
+    background: #F2F5F0;
+}
+nav a{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: #58716A;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+nav a:hover{
+    background: #E4EEE7;
+}
+nav a[aria-current="location"]{
+    background: #173D38;
+    color: white;
+    box-shadow: 0 3px 8px #173D3820;
+}
+nav .Icono{
+    width: 17px;
+    height: 17px;
+}
+.Reloj{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #258B7C;
+}
+.Reloj strong{
+    display: block;
+    color: #244C43;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.Reloj div > span{
+    display: block;
+    margin-top: 4px;
+    color: #667C73;
+    font-size: 10px;
+}
+main{
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 38px 0 24px;
+}
+.Titulo-Panel{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+h1{
+    margin: 0;
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 650;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+h1 span{
+    color: #1CA590;
+}
+.Modo{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #D4E0D7;
+    border-radius: 24px;
+    color: #506B5F;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.Punto-Modo{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #248D74;
+}
+
+/* Distribución: tinaco protagonista y medidas a su derecha */
+.Panel{
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas: "tanque medidas" "historial datos" "ficha ficha";
+    gap: 22px;
+}
+.Tarjeta{
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #E0E6DE;
+    border-radius: 24px;
+    background: white;
+}
+.Tanque{
+    grid-area: tanque;
+}
+.Resumen-Datos{
+    grid-area: medidas;
+}
+.Historial{
+    grid-area: historial;
+}
+.Datos{
+    grid-area: datos;
+}
+.Ficha{
+    grid-area: ficha;
+}
+.Encabezado-Tarjeta{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.Encabezado-Tarjeta h2{
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+.Icono-Seccion{
+    color: #4D8776;
+}
+.Identificador{
+    border: 1px solid #5D8475;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #C8E8D7;
+    font-size: 11px;
+}
+
+/* Tarjetas de medidas */
+.Resumen-Datos{
+    display: grid;
+    gap: 14px;
+}
+.Metrica{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+    padding: 24px 28px;
+    border: 1px solid #E0E6DE;
+    border-radius: 22px;
+    background: #FFFFFF;
+}
+.Metrica:first-child{
+    background: #E1EED2;
+    border-color: #D2E2C1;
+}
+.Icono-Metrica{
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    background: #F0F5EB;
+    color: #3D7458;
+}
+.Metrica:first-child .Icono-Metrica{
+    background: #CCE0B9;
+}
+.Metrica h2{
+    margin: 0;
+    color: #526E60;
+    font-size: 13px;
+    font-weight: 500;
+}
+.Metrica p{
+    margin: 7px 0 3px;
+    color: #1E493A;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+}
+.Metrica p > span{
+    font-size: 18px;
+    font-weight: 400;
+    color: #607E6D;
+}
+.Metrica small{
+    font-size: 11px;
+    color: #60796B;
+}
+
+/* Escena del tinaco */
+.Tanque{
+    color: #F4FBF3;
+    border-color: #1D5447;
+    background: radial-gradient(ellipse at 23% 53%, #397B66, transparent 58%), linear-gradient(135deg, #204F43, #103A32);
+}
+.Contenido-Tanque{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 28px;
+    min-height: 338px;
+    padding: 42px 0 28px;
+}
+.Escena-Tanque{
+    text-align: center;
+    flex-shrink: 0;
+}
+.Medidor-Tanque{
+    display: flex;
+    gap: 18px;
+    padding: 12px 0 18px;
+}
+.Recipiente{
+    position: relative;
+    width: 176px;
+}
+.Cuello-Tanque{
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    z-index: 2;
+    width: 60px;
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    background: linear-gradient(90deg, #456778, #7D9BA8, #456778);
+}
+.Tapa-Tanque{
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    z-index: 3;
+    width: 80px;
+    height: 17px;
+    transform: translateX(-50%);
+    border: 2px solid #315267;
+    border-top-color: #7394A4;
+    border-radius: 45% 45% 6px 6px;
+    background: linear-gradient(100deg, #214356, #50798C, #163447);
+    box-shadow: 0 4px 7px #21495A20;
+}
+.Base-Tanque{
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: -6px;
+    z-index: 0;
+    height: 16px;
+    border-radius: 0 0 40% 40%;
+    background: linear-gradient(90deg, #315467, #63889A, #315467);
+    box-shadow: 0 13px 12px -3px #6F99A230;
+}
+.Imagen-Tanque{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 242px;
+    border: 3px solid #86ABBD;
+    border-radius: 50% 50% 18% 18% / 24% 24% 9% 9%;
+    overflow: hidden;
+    background: linear-gradient(100deg, #D8EAF180, #F9FCFCCC, #D0E5ED70);
+    box-shadow: inset 7px 0 14px #89B7C52B;
+}
+.Imagen-Tanque::after{
+    content: "";
+    position: absolute;
+    top: 27%;
+    bottom: 12%;
+    left: 12px;
+    width: 8px;
+    border-radius: 20px;
+    background: linear-gradient(#FFFFFFCF, #FFFFFF1A);
+    pointer-events: none;
+}
+/* Las franjas se superponen al agua sin detener su animación. */
+.Refuerzos-Tanque{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.Refuerzos-Tanque span{
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    border-top: 2px solid #7295A64D;
+    border-bottom: 2px solid #416C8059;
+    border-radius: 50%;
+    background: linear-gradient(#FFFFFF40, #194B611A);
+}
+.Refuerzos-Tanque span:nth-child(1){
+    top: 29%;
+}
+.Refuerzos-Tanque span:nth-child(2){
+    top: 49%;
+}
+.Refuerzos-Tanque span:nth-child(3){
+    top: 69%;
+}
+.Refuerzos-Tanque span:nth-child(4){
+    top: 88%;
+}
+.Agua{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 62%;
+    background: linear-gradient(110deg, #4CC9DC, #1AA7C5 50%, #1485AF);
+    transition: height 0.9s ease-in-out;
+}
+.Marcas{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 30px;
+    padding: 1px 0;
+    color: #5F7887;
+    font-size: 9px;
+}
+.Nombre-Tinaco{
+    overflow-wrap: anywhere;
+}
+.Escena-Tanque > .Nombre-Tinaco{
+    display: block;
+    max-width: 224px;
+    font-size: 11px;
+    color: #BEDBCE;
+}
+.Marcas{
+    color: #B4D2C8;
+}
+.Informacion{
+    max-width: 215px;
+}
+.Etiqueta-Nivel{
+    margin: 0;
+    color: #BEDBCE;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.Porcentaje{
+    margin: 0 0 18px;
+    font-size: 94px;
+    font-weight: 600;
+    letter-spacing: -6px;
+    line-height: 1.3;
+    color: #E6F5C8;
+    font-variant-numeric: tabular-nums;
+}
+#Porcentaje-Agua{
+    display: inline-block;
+}
+.Unidad-Porcentaje{
+    margin-left: 4px;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+.Estado-Agua{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: 24px;
+    font-size: 12px;
+}
+.Estado-Agua::before{
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.Estado-Agua.Sin-Datos{
+    color: #D8EAC7;
+    background: #356554;
+}
+.Normal{
+    color: #246347;
+    background: #DEF3DC;
+}
+.Bajo{
+    color: #73551E;
+    background: #F6E6B9;
+}
+.Critico{
+    color: #9E3434;
+    background: #FCE1DA;
+}
+.Mensaje-Nivel{
+    margin: 14px 0 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #C3DBD0;
+}
+.Dato-Profundidad{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #D8EAC7;
+    font-size: 11px;
+}
+.Dato-Profundidad .Icono{
+    width: 16px;
+    height: 16px;
+}
+.Pie-Tanque{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #538071;
+    color: #C0D9CA;
+    font-size: 10px;
+}
+.Pie-Tanque > span:first-child{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.Punto-Actualizacion{
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #B3E7A6;
+}
+
+/* Lecturas y ficha del tinaco */
+.Lista-Datos{
+    margin: 22px 0;
+}
+.Lista-Datos > div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E8EEE6;
+}
+.Lista-Datos > div:last-child{
+    border-bottom: 0;
+}
+dt{
+    font-size: 12px;
+    color: #637C6F;
+}
+dd{
+    max-width: 60%;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    color: #345E4B;
+    font-variant-numeric: tabular-nums;
+}
+.Acciones-Lectura{
+    display: grid;
+    gap: 8px;
+}
+.Boton-Actualizar[hidden]{
+    display: none;
+}
+.Acciones-Lectura .Boton-Principal:disabled{
+    cursor: default;
+    opacity: 0.65;
+}
+.Ficha{
+    display: grid;
+    grid-template-columns: 160px 1fr 190px;
+    align-items: center;
+    gap: 28px;
+}
+.Ficha .Icono-Seccion{
+    display: none;
+}
+.Ficha .Lista-Datos{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+}
+.Ficha .Lista-Datos > div{
+    display: block;
+    border: 0;
+    padding: 0;
+}
+.Ficha dd{
+    max-width: 100%;
+    margin-top: 8px;
+    text-align: left;
+}
+.Boton-Actualizar, .Boton-Texto, .Boton-Principal{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #D0DFD1;
+    border-radius: 12px;
+    background: #EBF1E6;
+    color: #315E44;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+.Boton-Actualizar:hover, .Boton-Texto:hover{
+    background: #DDEACF;
+}
+.Boton-Actualizar:active, .Boton-Principal:active{
+    transform: scale(0.98);
+}
+.Boton-Actualizar:disabled{
+    cursor: progress;
+}
+.Boton-Actualizar .Icono, .Boton-Texto .Icono{
+    width: 16px;
+    height: 16px;
+}
+.Boton-Texto .Icono:last-child{
+    display: none;
+}
+
+/* Historial */
+.Tendencia{
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #EEF4E9;
+    color: #527445;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.Grafica-Contenedor{
+    display: flex;
+    gap: 12px;
+    height: 190px;
+    margin-top: 34px;
+}
+.Eje-Grafica{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 0;
+    color: #667C6C;
+    font-size: 10px;
+}
+.Grafica{
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+.Cuadricula{
+    fill: none;
+    stroke: #E5ECE1;
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    vector-effect: non-scaling-stroke;
+}
+.Linea-Grafica{
+    fill: none;
+    stroke: #44967C;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.Eje-Tiempo, .Pie-Historial{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #637B6A;
+    font-size: 10px;
+}
+.Eje-Tiempo{
+    margin: 12px 0 24px 40px;
+}
+.Pie-Historial{
+    padding-top: 20px;
+    border-top: 1px solid #E5ECE1;
+}
+.Pie-Historial > span:first-child{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.Pie-Historial i{
+    width: 14px;
+    height: 3px;
+    border-radius: 3px;
+    background: #44967C;
+}
+
+/* Referencia de niveles y pie de página */
+.Guia{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 8px 0;
+}
+.Guia h2{
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #667E6D;
+}
+.Nivel-Guia{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+}
+.Punto-Guia{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.Nivel-Guia strong, .Nivel-Guia div > span{
+    font-size: 11px;
+    font-weight: 500;
+}
+.Nivel-Guia div > span{
+    margin-left: 7px;
+    color: #687F71;
+}
+footer{
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 0 24px;
+    color: #688070;
+    font-size: 11px;
+}
+
+/* Configuración */
+dialog{
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    padding: 28px;
+    border: 1px solid #DFE8DC;
+    border-radius: 24px;
+    background: #FFFFFF;
+    color: #173D38;
+    box-shadow: 0 24px 100px #173D3830;
+}
+dialog::backdrop{
+    background: #10392F70;
+    backdrop-filter: blur(5px);
+}
+.Encabezado-Dialogo{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+.Encabezado-Dialogo h2{
+    margin: 0;
+    font-size: 21px;
+}
+.Boton-Cerrar{
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #EEF3E9;
+    color: #446E53;
+    font-size: 24px;
+}
+form label{
+    display: block;
+    margin-bottom: 8px;
+    color: #56725E;
+    font-size: 12px;
+}
+form input{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CFDDCA;
+    border-radius: 8px;
+    background: #FBFCF9;
+    color: #173D38;
+}
+.Campos-Configuracion{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+.Ayuda-Configuracion, #Mensaje-Configuracion{
+    font-size: 12px;
+    line-height: 1.7;
+    color: #637B68;
+}
+.Boton-Principal{
+    background: #205D49;
+    color: white;
+}
+.Boton-Principal:hover{
+    background: #123F32;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 1380px){
+    .Navegacion, main, footer{
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+@media (max-width: 1050px){
+    .Panel{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "tanque" "medidas" "datos" "historial" "ficha";
+    }
+    .Resumen-Datos{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .Metrica{
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 22px;
+    }
+    .Metrica p{
+        font-size: 32px;
+    }
+    .Ficha{
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .Ficha .Boton-Texto{
+        width: fit-content;
+    }
+}
+@media (max-width: 700px){
+    .Navegacion, main, footer{
+        margin-inline: clamp(12px, 4vw, 20px);
+    }
+    .Navegacion{
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        margin-top: 12px;
+        padding: 12px;
+    }
+    .Marca{
+        gap: 8px;
+        font-size: 23px;
+    }
+    .Marca img{
+        width: 34px;
+        height: 34px;
+    }
+    nav{
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+    }
+    nav a{
+        justify-content: center;
+        gap: 5px;
+        min-height: 44px;
+        padding: 6px 2px;
+        font-size: 12px;
+        text-align: center;
+    }
+    nav .Icono{
+        width: 14px;
+        height: 14px;
+    }
+    .Reloj{
+        justify-content: flex-end;
+        text-align: right;
+    }
+    .Reloj > .Icono{
+        display: none;
+    }
+    .Reloj strong{
+        font-size: 12px;
+    }
+    .Reloj div > span{
+        font-size: 10px;
+    }
+    main{
+        padding-top: 20px;
+    }
+    .Titulo-Panel{
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-bottom: 16px;
+    }
+    h1{
+        font-size: clamp(26px, 6.8vw, 36px);
+        letter-spacing: -1.5px;
+    }
+    .Modo{
+        padding: 6px 10px;
+    }
+    .Panel{
+        gap: 14px;
+    }
+    .Tarjeta{
+        padding: clamp(16px, 4.5vw, 24px);
+        border-radius: 20px;
+    }
+
+    .Contenido-Tanque{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(12px, 3vw, 24px);
+        min-height: 0;
+        padding: 20px 0 16px;
+    }
+    .Identificador{
+        display: none;
+    }
+    .Medidor-Tanque{
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 0 14px;
+    }
+    .Recipiente{
+        min-width: 0;
+        width: clamp(92px, 27vw, 160px);
+    }
+    .Imagen-Tanque{
+        height: auto;
+        aspect-ratio: 88 / 121;
+    }
+    .Cuello-Tanque{
+        top: -6px;
+        width: 34%;
+        height: 13px;
+    }
+    .Tapa-Tanque{
+        top: -14px;
+        width: 46%;
+        height: 13px;
+    }
+    .Base-Tanque{
+        bottom: -5px;
+        height: 12px;
+    }
+    .Marcas{
+        min-width: 0;
+        flex-shrink: 0;
+        font-size: 10px;
+    }
+    .Escena-Tanque > .Nombre-Tinaco{
+        margin-inline: auto;
+    }
+    .Informacion{
+        min-width: 0;
+        max-width: none;
+    }
+    .Porcentaje{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 4px;
+        margin-bottom: 8px;
+        font-size: clamp(34px, 9.4vw, 62px);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+    }
+    #Porcentaje-Agua{
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .Unidad-Porcentaje{
+        margin-left: 0;
+        font-size: 0.52em;
+    }
+    .Estado-Agua{
+        padding: 6px 9px;
+    }
+    .Mensaje-Nivel{
+        margin: 8px 0 12px;
+        line-height: 1.45;
+    }
+    .Pie-Tanque{
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding-top: 12px;
+        font-size: 11px;
+    }
+
+    .Resumen-Datos{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .Metrica{
+        gap: 8px;
+        padding: 14px;
+        border-radius: 16px;
+    }
+    .Metrica:first-child{
+        grid-column: 1 / -1;
+        align-items: center;
+        flex-direction: row;
+        gap: 12px;
+    }
+    .Metrica > div{
+        min-width: 0;
+    }
+    .Metrica p{
+        margin-top: 4px;
+        font-size: clamp(22px, 6vw, 32px);
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+    }
+    .Metrica p > span{
+        font-size: 0.62em;
+    }
+    .Metrica small{
+        display: block;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    .Icono-Metrica{
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+    }
+    .Encabezado-Tarjeta h2{
+        font-size: 17px;
+    }
+    .Lista-Datos > div{
+        gap: 12px;
+        padding: 12px 0;
+    }
+    dt, dd{
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+    .Boton-Actualizar, .Boton-Texto, .Boton-Principal{
+        min-height: 44px;
+        font-size: 14px;
+    }
+    .Ficha .Boton-Texto{
+        width: 100%;
+    }
+    .Tendencia{
+        padding: 6px 8px;
+        font-size: 11px;
+        white-space: normal;
+        text-align: center;
+    }
+    .Grafica-Contenedor{
+        gap: 8px;
+        height: clamp(130px, 40vw, 180px);
+        margin-top: 20px;
+    }
+    .Eje-Tiempo{
+        margin: 8px 0 14px 34px;
+    }
+    .Pie-Historial{
+        flex-wrap: wrap;
+        padding-top: 14px;
+    }
+    .Eje-Grafica, .Eje-Tiempo, .Pie-Historial{
+        font-size: 11px;
+    }
+    .Ficha .Lista-Datos{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .Guia{
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: 8px;
+        padding: 20px 0 0;
+    }
+    .Guia h2{
+        grid-column: 1 / -1;
+    }
+    .Nivel-Guia{
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .Punto-Guia{
+        flex-shrink: 0;
+        margin-top: 6px;
+    }
+    .Nivel-Guia div > span{
+        display: block;
+        margin: 4px 0 0;
+        line-height: 1.4;
+    }
+
+    dialog{
+        padding: clamp(16px, 4.5vw, 22px);
+    }
+    .Encabezado-Dialogo{
+        margin-bottom: 14px;
+    }
+    .Encabezado-Dialogo h2{
+        font-size: 18px;
+    }
+    .Boton-Cerrar{
+        width: 44px;
+        height: 44px;
+    }
+    .Campos-Configuracion{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+    }
+    form input{
+        min-height: 44px;
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102C3D">
+    <meta name="description" content="Aqua-RD: panel de monitoreo del nivel y la profundidad del agua en tu tinaco.">
+    <title>Aqua-RD | Tu agua, bajo control</title>
+    <link rel="icon" href="img/Logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/Estilos.css">
+    <link rel="stylesheet" href="css/Animaciones.css">
+    <script src="js/Codigo.js" defer></script>
+</head>
+<body>
+    <a class="Saltar-Contenido" href="#contenido">Ir al contenido</a>
+
+    <!-- Símbolos compartidos para los iconos de la interfaz -->
+    <svg class="Iconos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icono-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+        <symbol id="icono-onda" viewBox="0 0 24 24"><path d="M2 8c3-5 7 5 10 0s7 5 10 0M2 16c3-5 7 5 10 0s7 5 10 0"/></symbol>
+        <symbol id="icono-tinaco" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 14c4 3 12 3 16 0"/></symbol>
+        <symbol id="icono-ajustes" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+        <symbol id="icono-gota" viewBox="0 0 24 24"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></symbol>
+        <symbol id="icono-profundidad" viewBox="0 0 24 24"><path d="M7 3v18M4 6l3-3 3 3M4 18l3 3 3-3M15 4h6M15 12h6M15 20h6M18 4v16"/></symbol>
+        <symbol id="icono-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icono-actualizar" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-5L3 8M3 3v5h5M4 14a8 8 0 0 0 14 5l3-3M21 21v-5h-5"/></symbol>
+        <symbol id="icono-flecha" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    </svg>
+
+    <!-- Logo, navegación y reloj -->
+    <aside class="Navegacion">
+        <a class="Marca" href="#resumen" aria-label="Aqua-RD, inicio">
+            <img src="img/Logo.svg" width="42" height="42" alt="">
+            <span>Aqua<span class="Marca-RD">RD</span></span>
+        </a>
+        <nav aria-label="Navegación principal">
+            <a href="#resumen"><svg class="Icono" aria-hidden="true"><use href="#icono-panel"/></svg>Resumen</a>
+            <a href="#actividad"><svg class="Icono" aria-hidden="true"><use href="#icono-onda"/></svg>Actividad</a>
+            <a href="#detalle"><svg class="Icono" aria-hidden="true"><use href="#icono-tinaco"/></svg>Mi tinaco</a>
+        </nav>
+            <div class="Reloj">
+                <svg class="Icono" aria-hidden="true"><use href="#icono-reloj"/></svg>
+                <div><strong id="Hora-Actual">--:--:--</strong><span id="Fecha-Actual">Cargando fecha…</span></div>
+            </div>
+    </aside>
+
+    <div class="Pagina">
+
+
+        <main id="contenido">
+            <section id="resumen" class="Resumen" aria-labelledby="Titulo-Principal">
+                <div class="Titulo-Panel">
+                    <div><h1 id="Titulo-Principal">Mi reserva de agua<span>.</span></h1></div>
+                    <span class="Modo"><span class="Punto-Modo" aria-hidden="true"></span><span id="Modo-Lectura">Simulación</span></span>
+                </div>
+
+            </section>
+
+            <div class="Panel">
+                <!-- El agua y todos los indicadores comparten el mismo porcentaje -->
+                <section class="Tarjeta Tanque" aria-labelledby="Titulo-Tanque">
+                    <div class="Encabezado-Tarjeta"><div><h2 id="Titulo-Tanque">Estado del tinaco</h2></div><span class="Identificador">01</span></div>
+                    <div class="Contenido-Tanque">
+                        <div class="Escena-Tanque">
+                            <div class="Medidor-Tanque">
+                                <div class="Recipiente">
+                                    <div class="Cuello-Tanque" aria-hidden="true"></div>
+                                    <div class="Tapa-Tanque" aria-hidden="true"></div>
+                                    <div class="Imagen-Tanque" role="progressbar" aria-label="Nivel de agua" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+                                        <div class="Agua"><div class="Burbujas" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+                                        <div class="Refuerzos-Tanque" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                                    </div>
+                                    <div class="Base-Tanque" aria-hidden="true"></div>
+                                </div>
+                                <div class="Marcas" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+                            </div>
+                            <span class="Nombre-Tinaco">Tinaco principal</span>
+                        </div>
+                        <div class="Informacion">
+                            <p class="Etiqueta-Nivel">NIVEL ACTUAL</p>
+                            <p class="Porcentaje"><span id="Porcentaje-Agua">62</span><span id="Unidad-Porcentaje" class="Unidad-Porcentaje">%</span></p>
+                            <p id="Estado-Agua" class="Estado-Agua Normal">Nivel normal</p>
+                            <p id="Mensaje-Nivel" class="Mensaje-Nivel">Tu tinaco tiene una buena reserva de agua.</p>
+                            <div class="Dato-Profundidad"><svg class="Icono" aria-hidden="true"><use href="#icono-profundidad"/></svg><span id="Profundidad-Tanque">93.0 cm de profundidad</span></div>
+                        </div>
+                    </div>
+                    <div class="Pie-Tanque"><span><span class="Punto-Actualizacion" aria-hidden="true"></span><span id="Origen-Lectura">Lecturas automáticas cada 3 s</span></span><span>Volumen estimado</span></div>
+                </section>
+
+                <!-- Valores calculados a partir de la misma lectura -->
+                <div class="Resumen-Datos">
+                    <article class="Metrica">
+                        <span class="Icono-Metrica Turquesa"><svg class="Icono" aria-hidden="true"><use href="#icono-gota"/></svg></span>
+                        <div><h2>Agua disponible</h2><p id="Capacidad-Actual">620 <span>L</span></p><small id="Resumen-Capacidad">de 1000 L de capacidad</small></div>
+                    </article>
+                    <article class="Metrica">
+                        <span class="Icono-Metrica Azul"><svg class="Icono" aria-hidden="true"><use href="#icono-profundidad"/></svg></span>
+                        <div><h2 id="Titulo-Profundidad">Profundidad del agua</h2><p id="Profundidad-Actual">93.0 <span>cm</span></p><small id="Resumen-Profundidad">Altura estimada desde el fondo</small></div>
+                    </article>
+                    <article class="Metrica">
+                        <span class="Icono-Metrica Violeta"><svg class="Icono" aria-hidden="true"><use href="#icono-tinaco"/></svg></span>
+                        <div><h2>Espacio disponible</h2><p id="Espacio-Disponible">380 <span>L</span></p><small id="Porcentaje-Libre">38% de capacidad libre</small></div>
+                    </article>
+                </div>
+
+                <section class="Tarjeta Datos" aria-labelledby="Titulo-Datos">
+                    <div class="Encabezado-Tarjeta"><div><h2 id="Titulo-Datos">Datos de la lectura</h2></div><svg class="Icono Icono-Seccion" aria-hidden="true"><use href="#icono-onda"/></svg></div>
+                    <dl class="Lista-Datos">
+                        <div><dt>Última actualización</dt><dd id="Ultima-Actualizacion">Hace 0 s</dd></div>
+                        <div><dt>Hora de la lectura</dt><dd id="Hora-Lectura">—</dd></div>
+                        <div><dt>Distancia al agua</dt><dd id="Distancia-Agua">57.0 cm</dd></div>
+                        <div><dt>Sensor ultrasónico</dt><dd id="Estado-Sensor" role="status">Sin conectar</dd></div>
+                    </dl>
+                    <div class="Acciones-Lectura">
+                        <button id="Conectar-Arduino" class="Boton-Principal" type="button">Conectar Arduino</button>
+                        <button id="Actualizar-Lectura" class="Boton-Actualizar" type="button"><svg class="Icono" aria-hidden="true"><use href="#icono-actualizar"/></svg>Actualizar lectura</button>
+                    </div>
+                    <p id="Anuncio-Lectura" class="Solo-Lector" role="status"></p>
+                </section>
+
+                <!-- Gráfica de lecturas de esta sesión, sin inventar datos anteriores -->
+                <section id="actividad" class="Tarjeta Historial" aria-labelledby="Titulo-Historial">
+                    <div class="Encabezado-Tarjeta"><div><h2 id="Titulo-Historial">Actividad reciente</h2></div><span id="Tendencia" class="Tendencia">Primera lectura</span></div>
+                    <div class="Grafica-Contenedor">
+                        <div class="Eje-Grafica" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+                        <svg id="Grafica" class="Grafica" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Historial de niveles simulados de esta sesión">
+                            <defs><linearGradient id="Sombra-Grafica" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1DB6B0" stop-opacity=".22"/><stop offset="100%" stop-color="#1DB6B0" stop-opacity="0"/></linearGradient></defs>
+                            <path class="Cuadricula" d="M0 10H720M0 50H720M0 90H720M0 130H720M0 170H720"/>
+                            <path id="Area-Grafica" fill="url(#Sombra-Grafica)"/>
+                            <path id="Linea-Grafica" class="Linea-Grafica"/>
+                            <circle id="Punto-Grafica" r="4" fill="#119B96"/>
+                        </svg>
+                    </div>
+                    <div class="Eje-Tiempo"><span id="Inicio-Historial">Al iniciar</span><span>Ahora</span></div>
+                    <div class="Pie-Historial"><span><i></i> Nivel del agua</span><span id="Total-Lecturas">1 lectura · esta sesión</span></div>
+                </section>
+
+                <section id="detalle" class="Tarjeta Ficha" aria-labelledby="Titulo-Ficha">
+                    <div class="Encabezado-Tarjeta"><div><h2 id="Titulo-Ficha">Mi tinaco</h2></div><svg class="Icono Icono-Seccion" aria-hidden="true"><use href="#icono-tinaco"/></svg></div>
+                    <dl class="Lista-Datos">
+                        <div><dt>Nombre</dt><dd class="Nombre-Tinaco">Tinaco principal</dd></div>
+                        <div><dt>Capacidad configurada</dt><dd id="Capacidad-Total">1000 L</dd></div>
+                        <div><dt>Altura configurada</dt><dd id="Altura-Tinaco">150 cm</dd></div>
+                        <div><dt>Medición</dt><dd id="Tipo-Medicion">Simulada</dd></div>
+                    </dl>
+                    <button id="Abrir-Configuracion" class="Boton-Texto" type="button"><svg class="Icono" aria-hidden="true"><use href="#icono-ajustes"/></svg>Configurar mi tinaco<svg class="Icono" aria-hidden="true"><use href="#icono-flecha"/></svg></button>
+                </section>
+            </div>
+
+            <!-- Guía de niveles -->
+            <section class="Guia" aria-labelledby="Titulo-Guia">
+                <h2 id="Titulo-Guia">Conoce los niveles</h2>
+                <div class="Nivel-Guia Normal"><span class="Punto-Guia"></span><div><strong>Normal</strong><span>Por encima de 50%</span></div></div>
+                <div class="Nivel-Guia Bajo"><span class="Punto-Guia"></span><div><strong>Bajo</strong><span>De 20% a 50%</span></div></div>
+                <div class="Nivel-Guia Critico"><span class="Punto-Guia"></span><div><strong>Crítico</strong><span>Por debajo de 20%</span></div></div>
+            </section>
+        </main>
+        <footer><span>Aqua-RD <span id="Ano-Actual"></span></span></footer>
+    </div>
+
+    <!-- Configuración local: no requiere servidor ni credenciales -->
+    <dialog id="Configuracion" aria-labelledby="Titulo-Configuracion">
+        <form id="Formulario-Tinaco">
+            <div class="Encabezado-Dialogo"><div><h2 id="Titulo-Configuracion">Configurar mi tinaco</h2></div><button id="Cerrar-Configuracion" class="Boton-Cerrar" type="button" aria-label="Cerrar configuración">×</button></div>
+            <label for="Nombre-Configuracion">Nombre del tinaco</label>
+            <input id="Nombre-Configuracion" name="nombre" type="text" maxlength="40" required autocomplete="off">
+            <div class="Campos-Configuracion">
+                <div><label for="Capacidad-Configuracion">Capacidad (litros)</label><input id="Capacidad-Configuracion" name="capacidad" type="number" min="1" max="100000" step="1" required></div>
+                <div><label for="Altura-Configuracion">Altura útil (cm)</label><input id="Altura-Configuracion" name="altura" type="number" min="1" max="1000" step="0.1" required></div>
+            </div>
+            <p class="Ayuda-Configuracion">Estos ajustes se guardan en el navegador. La capacidad y la altura se usan para calcular las lecturas simuladas.</p>
+            <button class="Boton-Principal" type="submit">Guardar configuración</button>
+            <p id="Mensaje-Configuracion" role="status"></p>
+        </form>
+    </dialog>
+</body>
+</html>

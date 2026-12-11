@@ -1,0 +1,120 @@
+/* Entradas suaves al abrir la página. */
+.Metrica, .Tarjeta, .Titulo-Panel{
+    animation: Aparecer 0.65s ease-out both;
+}
+.Metrica:nth-child(2), .Datos{
+    animation-delay: 0.08s;
+}
+.Metrica:nth-child(3), .Historial{
+    animation-delay: 0.16s;
+}
+.Ficha{
+    animation-delay: 0.24s;
+}
+@keyframes Aparecer{
+    from{ opacity: 0; transform: translateY(12px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+/* Dos olas se desplazan en sentidos opuestos. */
+.Agua::before, .Agua::after{
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 100%;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Cpath d='M0 12 Q40 0 80 12 T160 12 V24 H0 Z' fill='%2360D7E6'/%3E%3C/svg%3E");
+    background-size: 160px 24px;
+    animation: Olas 4s linear infinite;
+}
+.Agua::after{
+    top: -9px;
+    opacity: 0.5;
+    animation-duration: 6s;
+    animation-direction: reverse;
+}
+@keyframes Olas{
+    from{ background-position-x: 0; }
+    to{ background-position-x: 160px; }
+}
+.Agua.Vacio::before, .Agua.Vacio::after{
+    display: none;
+}
+
+/* Burbujas contenidas dentro de la parte llena del tinaco. */
+.Burbujas{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.Burbujas span{
+    position: absolute;
+    bottom: -14px;
+    left: 20%;
+    width: 6px;
+    height: 6px;
+    border: 1px solid #FFFFFF90;
+    border-radius: 50%;
+    animation: Burbujear 6s linear infinite;
+}
+.Burbujas span:nth-child(2){
+    left: 55%;
+    width: 9px;
+    height: 9px;
+    animation-delay: -2s;
+    animation-duration: 7s;
+}
+.Burbujas span:nth-child(3){
+    left: 80%;
+    animation-delay: -4s;
+    animation-duration: 8s;
+}
+.Burbujas span:nth-child(4){
+    left: 40%;
+    width: 4px;
+    height: 4px;
+    animation-delay: -1s;
+    animation-duration: 9s;
+}
+@keyframes Burbujear{
+    from{ transform: translateY(0); opacity: 0; }
+    15%{ opacity: 0.75; }
+    to{ transform: translateY(-260px); opacity: 0; }
+}
+
+/* Pequeños indicadores de actividad. */
+.Punto-Actualizacion{
+    animation: Latir 3s ease-out infinite;
+}
+@keyframes Latir{
+    0%, 100%{ box-shadow: 0 0 0 0 #35B7A500; }
+    25%{ box-shadow: 0 0 0 4px #35B7A51A; }
+}
+.Actualizando .Icono{
+    animation: Girar 0.6s ease-in-out;
+}
+@keyframes Girar{
+    to{ transform: rotate(360deg); }
+}
+
+
+/* Una animación breve confirma cada nueva lectura. */
+.Lectura-Nueva{
+    animation: Confirmar 0.5s ease-out;
+}
+@keyframes Confirmar{
+    from{ opacity: 0.5; transform: translateY(2px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+/* Sin movimiento si el dispositivo pide reducir las animaciones. */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after{
+        animation: none !important;
+        transition: none !important;
+    }
+}
